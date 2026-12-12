@@ -33,6 +33,7 @@
 .report-meta {display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.4rem 1.15rem;margin:1.35rem 0 .8rem;font-size:1.04rem}
 .report-meta dt {font-weight:650}
 .report-meta dd {margin:0}
+#report-deadline strong {white-space:nowrap}
 .template-link {font-size:.96rem;font-weight:600;text-underline-offset:.16em}
 @media(max-width:540px){
   .report-meta {grid-template-columns:minmax(0,1fr);gap:.1rem;font-size:1rem;line-height:1.5}
