@@ -1,43 +1,33 @@
 ---
 layout: default
 title: Course Project Reports
-description: Submit your course project report as one PDF and save your private receipt to check the current version.
+description: MLSys course project report submission for Fall 2026.
 permalink: /reports/
 ---
-<link rel="stylesheet" href="/reports/reports.css">
+<link rel="stylesheet" href="/reports/reports.css?v=dec20">
 <section class="projects-hero report-hero">
   <div class="wrap">
     <p class="eyebrow">Machine Learning Systems · Fall 2026</p>
-    <h1>Course Project Reports</h1>
-    <p class="lead">Submit your final written report here. For posters, use <a href="/posters/">Poster Submission</a>.</p>
-    <dl class="report-specs">
-      <div>
-        <dt>Submission file</dt>
-        <dd>One PDF, up to <span id="max-pdf-mb">100</span> MB. Multiple pages are allowed.</dd>
-      </div>
-      <div>
-        <dt>Revisions</dt>
-        <dd>You can replace your report by submitting again before the deadline.</dd>
-      </div>
-    </dl>
+    <h1 id="report-heading">Course Project Reports</h1>
+    <p class="report-deadline">
+      <span class="deadline-label">Deadline</span>
+      <time id="report-deadline" datetime="2026-12-20T12:00:00+08:00">December 20, 2026, 12:00 (Beijing time)</time>
+    </p>
   </div>
 </section>
 <div class="wrap report-layout">
   <div class="report-form">
     <div id="report-intake">
-      <h2 id="report-heading" tabindex="-1">Submit your report</h2>
-      <p class="report-deadline"><span class="deadline-label">Submission deadline</span> <time id="report-deadline" datetime="2026-12-16T18:30:00+08:00"><strong>December 16, 2026, 18:30 (Beijing time)</strong></time></p>
       <p class="report-closed" id="report-closed" role="status" hidden>Report submissions are closed.</p>
       <noscript>Enable JavaScript to submit your report.</noscript>
       <form id="report-form" method="post" aria-labelledby="report-heading">
-        <p class="submission-note">Use the same student ID and Chinese name each time. Save your receipt after submitting.</p>
         <fieldset id="report-fields" disabled>
-          <label>Student ID<input id="student-id" autocomplete="off" spellcheck="false" maxlength="40" required placeholder="Your course student ID"></label>
+          <label>Student ID<input id="student-id" autocomplete="off" spellcheck="false" maxlength="40" required></label>
           <label>Full name in Chinese<input id="full-name" autocomplete="name" maxlength="120" spellcheck="false" required></label>
-          <label class="file-heading" for="report-file">Report PDF</label>
+          <label class="file-heading" for="report-file">Report PDF <span id="file-limit"><span id="max-pdf-mb">100</span> MB max</span></label>
           <label class="file-drop" id="file-drop">
-            <input id="report-file" type="file" accept="application/pdf,.pdf" aria-label="Choose a report PDF">
-            <strong id="file-name">Choose a PDF</strong><span id="file-hint">or drag and drop it here</span>
+            <input id="report-file" type="file" accept="application/pdf,.pdf" aria-label="Choose a report PDF" aria-describedby="file-limit">
+            <strong id="file-name">Choose file</strong><span id="file-hint">or drag and drop it here</span>
           </label>
         </fieldset>
         <p id="form-error" role="alert" hidden></p>
@@ -65,11 +55,11 @@ permalink: /reports/
           <button class="button secondary" type="button" id="download-pdf">Download this PDF</button>
         </div>
         <p><a id="receipt-link">Check current version</a></p>
-        <p class="submission-note">Keep your receipt private. Anyone with the link can download this version.</p>
+        <p class="submission-note">Keep this link private. It gives access to your PDF.</p>
       </div>
       <button type="button" class="button secondary" id="receipt-retry" hidden>Try again</button>
       <p id="receipt-return" hidden><a href="./">Back to report submission</a></p>
     </section>
   </div>
 </div>
-<script type="module" src="/reports/submit.js"></script>
+<script type="module" src="/reports/submit.js?v=dec20"></script>

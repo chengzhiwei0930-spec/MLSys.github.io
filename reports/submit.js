@@ -45,7 +45,7 @@ function selectFile(next) {
   } else if (next) {
     showError("Choose a PDF no larger than " + maxPdfMB + " MB.");
   }
-  byId("file-name").textContent = file ? file.name : "Choose a PDF";
+  byId("file-name").textContent = file ? file.name : "Choose file";
   byId("file-hint").textContent = file ? sizeLabel(file.size) + " · Choose another file" : "or drag and drop it here";
 }
 function setProgress(percent) {
@@ -103,9 +103,9 @@ function beijingTime(value) {
   return format.format(new Date(value)) + " (Beijing time)";
 }
 const receiptStates = {
-  selected: ["Current version", "This is your current report. Save the receipt to check it later."],
-  superseded: ["Previous version", "A different version is current. Use its receipt to view that PDF."],
-  review: ["Awaiting staff review", "Your file is saved. Check the student ID and name below. If either is incorrect, submit again before the deadline."]
+  selected: ["Current version", ""],
+  superseded: ["Previous version", "This version has been replaced."],
+  review: ["Awaiting staff review", "Check your student ID and name."]
 };
 function receiptUrl(token) {
   const url = new URL(location.href);
@@ -115,10 +115,10 @@ function receiptUrl(token) {
 }
 function versionNote(report) {
   if (report.status === "superseded" && report.selectedVersion) {
-    return "Version " + report.selectedVersion + " is current. Open its receipt to view that PDF.";
+    return "Version " + report.selectedVersion + " is current.";
   }
   if (report.status === "review" && report.selectedVersion) {
-    return "Version " + report.selectedVersion + " remains current. Your PDF is saved for staff review because the names differ. Check your student ID and name below.";
+    return "Version " + report.selectedVersion + " remains current. The names differ. Check your student ID and name.";
   }
   return receiptStates[report.status][1];
 }
@@ -223,7 +223,7 @@ function saveReceipt() {
   const link = line("a", "Check current version and download this PDF");
   link.href = receiptUrl(token);
   link.rel = "noreferrer";
-  line("p", "Keep this receipt private. Anyone with the link can download this version.");
+  line("p", "Keep this link private. It gives access to your PDF.");
   downloadBlob(new Blob(["<!doctype html>\n", doc.documentElement.outerHTML], {type:"text/html;charset=utf-8"}),
                "report-receipt-" + report.studentId + "-v" + report.version + ".html");
 }
@@ -286,7 +286,7 @@ drop.addEventListener("drop", e => {
   e.preventDefault();
   drop.classList.remove("is-dragging");
   if (uploading || closed) return;
-  if (e.dataTransfer.files.length !== 1) { selectFile(null); return showError("Choose one report PDF at a time."); }
+  if (e.dataTransfer.files.length !== 1) { selectFile(null); return showError("Multiple files selected. Choose your report PDF."); }
   selectFile(e.dataTransfer.files[0]);
 });
 form.addEventListener("submit", async e => {
