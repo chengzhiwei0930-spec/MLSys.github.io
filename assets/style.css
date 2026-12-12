@@ -18,8 +18,11 @@ a { color: var(--accent); }
 .wrap { width: min(1100px, calc(100% - 2rem)); margin: 0 auto; }
 header { background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
 nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.brand { color: var(--ink); font-weight: 800; text-decoration: none; letter-spacing: -.02em; }
-.nav-links { display: flex; flex-wrap: wrap; gap: .9rem; }
+.brand { white-space: nowrap; color: var(--ink); font-weight: 800; text-decoration: none; letter-spacing: -.02em; }
+.nav-links { display: flex; flex-wrap: wrap; gap: .3rem .9rem; }
+@media (min-width: 761px) and (max-width: 1100px) {
+  .nav-links { max-width: 42rem; justify-content: flex-end; }
+}
 .nav-links a { color: var(--muted); text-decoration: none; font-size: .92rem; }
 .nav-links a:hover { color: var(--accent); }
 .hero { padding: 6rem 0 4.5rem; background: radial-gradient(circle at 82% 18%, #cfe3ff 0, transparent 34%), linear-gradient(135deg, #f8fbff, #eef3f9); }
